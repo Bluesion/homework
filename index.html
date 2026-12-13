@@ -353,6 +353,7 @@ body.landing .corner-logo{display:none}
 .title,.diag-title{font-family:'Hahmlet',serif;font-weight:700;letter-spacing:-0.01em}
 .title-accent{color:inherit;font-family:inherit}
 </style>
+<link rel="stylesheet" href="assets/winter-navy.css?v=20261213">
 </head>
 <body>
 <div class="loading" id="loading"><div class="loading-mark">오름 국어</div></div>
@@ -497,7 +498,7 @@ function renderCourses(academyId){
       el('div',{class:'card-meta-left'},
         el('span',{class:'card-num'}, '강좌 '+String(idx+1).padStart(2,'0')),
         el('span',{class:'card-grade'}, c.grade||'전체'),
-        el('span',{class:'card-status '+statusClass(empty?'tentative':'active')}, empty?'준비 중':(c.period||'운영중'))
+        el('span',{class:'card-status '+statusClass(c.archived?'closed':(empty?'tentative':'active'))}, c.archived?((c.year||'')+' 종강'):(empty?'준비 중':(c.period||'운영중')))
       ),
       el('span',{class:'card-arrow'},'→')
     ));

@@ -29,6 +29,7 @@ window.COURSE_LIST = [
   // ═══ 고3 정규반 (월별 → 주차) ═══
   {
     id: 'go3-regular',
+    year: 2026, archived: true,   // 2026-12-13 종강, 기록은 서버 「…_2026」 보관 탭
     name: '고3 정규반',
     academy: 'oreum',
     grade: '고3',
@@ -96,6 +97,7 @@ window.COURSE_LIST = [
   // ═══ MEXX 2학기 단과 (고2) ═══
   {
     id: 'hanti-dan-h2-hwaeon2',
+    year: 2026, archived: true,   // 2026-12-13 종강, 기록은 서버 「…_2026」 보관 탭
     academy: 'hanti',
     name: '화법과언어(연합반)',
     grade: '고2',
@@ -117,6 +119,7 @@ window.COURSE_LIST = [
   },
   {
     id: 'hanti-dan-h2-suneung',
+    year: 2026, archived: true,   // 2026-12-13 종강, 기록은 서버 「…_2026」 보관 탭
     academy: 'hanti',
     name: 'MEXX 단과 고2 수능 대비',
     grade: '고2',

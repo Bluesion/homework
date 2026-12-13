@@ -364,6 +364,7 @@ tr:hover td{background:var(--bg-card-hover);color:var(--cream)}
 .cmt-save{background:var(--gold);color:var(--bg-dark);font-weight:700;border:none}
 .cmt-mini{font-size:.75rem;padding:3px 9px;margin-left:6px}
 </style>
+<link rel="stylesheet" href="assets/winter-navy.css?v=20261213">
 </head>
 <body>
 <img class="corner-logo" alt="" onerror="this.style.display='none'">
@@ -400,6 +401,7 @@ tr:hover td{background:var(--bg-card-hover);color:var(--cream)}
         <select id="weekSelect" style="min-width:140px"><option value="all">전체 주차</option></select>
         <input id="searchInput" type="text" placeholder="이름·학교 검색" style="flex:1;min-width:180px">
         <button onclick="loadData()">새로고침</button>
+        <select id="yearSelect" title="연도 보기" onchange="hwSetYear_(this.value)" style="margin-right:6px"><option value="">2027 (올해)</option><option value="2026">2026 보관</option></select>
         <button class="ghost" onclick="logout()">로그아웃</button>
       </div>
       <div id="loadMsg"></div>
@@ -612,7 +614,13 @@ Object.keys(LEGACY_COURSE_NAME).forEach(k=>{ if(!COURSE_NAME[k]) COURSE_NAME[k]=
 //  · 레지스트리에 없는 과거 제출 전용 반(실험용·구버전)은 아래에 ID로 명시
 const DASH_HIDDEN = new Set(['summer-grammar','hanti-dan-h1-gojeonmunhak']);   // 실험용/구버전(제출 이력만 있음)
 (COURSES||[]).forEach(c=>{ if(c && c.id && c.hidden) DASH_HIDDEN.add(c.id); }); // courses.js hidden:true 반영
-function courseShown(id){ return !DASH_HIDDEN.has(String(id||'')); }
+// ── 연도 보기(2026-12-13 연도 분리): 2026 기록은 서버의 「…_2026」 보관 탭에 있다 ──
+// 올해 반은 강좌 ID에 연도 접두(y27- 등)를 붙인다. 접두가 없는 옛 반은 2026으로 본다.
+const HW_CUR_YEAR='2027', HW_YEAR_KEY='oreum_hw_year';
+function hwViewYear_(){ try{ return sessionStorage.getItem(HW_YEAR_KEY)||''; }catch(e){ return ''; } }
+function courseYear_(id){ id=String(id||''); const c=(COURSES||[]).find(x=>x&&x.id===id); if(c&&c.year) return String(c.year); const m=/^y(\d\d)-/.exec(id); return m?('20'+m[1]):'2026'; }
+function hwSetYear_(y){ try{ if(y) sessionStorage.setItem(HW_YEAR_KEY,y); else sessionStorage.removeItem(HW_YEAR_KEY); }catch(e){} location.reload(); }
+function courseShown(id){ if(DASH_HIDDEN.has(String(id||''))) return false; return courseYear_(id)===(hwViewYear_()||HW_CUR_YEAR); }
 // 상담 시드 — 이미 상담한 학생 자동 채움(저장분 없을 때만). 키=이름(공백/괄호 무시)
 const NL_CONSULT_SEED = {
   '한유주':{ curr:"내신 2등급, 수시 최저 3합 6 (영어, 국어, 탐구) → 국어는 2등급 이상 확보가 필요합니다.",
@@ -627,6 +635,7 @@ window.CMT_ENV = { url: function(){ return SCRIPT_URL; }, courses: function(){ r
 
 function loadConfig(){
   return new Promise(resolve=>{
+    try{ const ys=document.getElementById('yearSelect'); if(ys) ys.value=hwViewYear_(); if(hwViewYear_()) document.title='[2026 보관] '+document.title; }catch(e){}
     const c = window.OREUM_HW_CONFIG;
     if(c){ SCRIPT_URL=c.SCRIPT_URL||null; BRAND=c.BRAND||BRAND; TEACHER=c.TEACHER||TEACHER; LOGO_URL=c.LOGO_URL||''; LOGO_NAVY_URL=c.LOGO_NAVY_URL||''; }
     document.getElementById('brandSub').textContent = TEACHER+' · '+BRAND;
@@ -649,7 +658,15 @@ function hwFetch(url, opt){
     if(!opt.method || String(opt.method).toUpperCase()==='GET'){
       const q = u.slice(base.length).replace(/^\?/,'');
       const ps = new URLSearchParams(q); ps.delete('t'); ps.set('auth', hwAuth_());
+      if(hwViewYear_()) ps.set('year', hwViewYear_());   // 보관 연도 읽기
       return fetch(base, {method:'POST', headers:FORM, body:ps.toString()});
+    }
+    if(hwViewYear_()){   // 보관 연도는 읽기 전용: 조회 목적의 POST만 연도를 붙여 보내고, 저장, 발송은 막는다
+      const b=String(opt.body instanceof URLSearchParams?opt.body.toString():(opt.body||'')), act=(new URLSearchParams(b)).get('action')||'';
+      const READ={roster:1,pending:1,list:1,sendlog:1,overrides:1,observchecks:1,gatonEditLoad:1,solapiLog:1,gatonProfile:1,enrolledGo3:1,suneungCmtAll:1};
+      if(READ[act] || (act==='taFeedback' && !(new URLSearchParams(b)).get('rows'))){
+        if(typeof opt.body==='string') opt=Object.assign({},opt,{body:opt.body+'&year='+encodeURIComponent(hwViewYear_())}); else if(opt.body instanceof URLSearchParams) opt.body.set('year',hwViewYear_());
+      } else { alert(hwViewYear_()+' 보관 기록 보기 중에는 저장이나 발송을 할 수 없습니다. 위쪽 연도를 '+HW_CUR_YEAR+'(올해)로 바꿔 주세요.'); return Promise.reject(new Error('보관 연도는 읽기 전용')); }
     }
     if(typeof opt.body==='string') opt = Object.assign({}, opt, {body: opt.body+'&auth='+encodeURIComponent(hwAuth_())});
     else if(opt.body instanceof URLSearchParams) opt.body.set('auth', hwAuth_());
