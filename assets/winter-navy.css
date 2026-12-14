@@ -37,7 +37,6 @@
     background:#FFFFFF !important; border:1px solid #D6DEEA !important; border-radius:12px !important;
     box-shadow:0 10px 24px -14px rgba(24,38,61,0.15) !important; color:#1E222C;
   }
-  .exam-card{border-left:6px solid #3A689C !important}
   .exam-card:hover{background:#F4F7FB !important; border-color:#CFDCEB !important}
 
   /* 버튼, 입력 */
@@ -113,4 +112,12 @@
   .nl-dchip input,.nl-kw input,.cmt-ck input,input[type=checkbox],input[type=radio]{accent-color:#18263D !important}
   summary[style*="9fd0ad"]{color:#3A689C !important}
   #yearSelect{font-weight:600; color:#18263D !important}
+
+  /* ── 카드, 상자 왼쪽 색 막대(side-tab) 전부 없앰: 원장님 지시, AI 디자인 티 ── */
+  .strength,.rweak,.rstr,.rtime,.miss-panel{border-left-width:1px !important; border-left-color:#D6DEEA !important; border-radius:8px !important}
+  .q-detail-balmun,.wk-course{border-left:0 !important; padding-left:0 !important}
+  .pattern-action,.q-detail-rem{border-left:0 !important; border-radius:8px !important; background:#F4F7FB !important}
+  .repcard::before{display:none !important}
+  .strength,.rstr{background:#F4F7FB !important}
+  .miss-panel{border-color:rgba(192,68,63,0.35) !important}
 }

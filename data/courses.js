@@ -20,7 +20,7 @@
 /* ▣ 학원 목록 — 학생은 [학원 선택 → 수업 선택 → 주차] 순으로 들어갑니다.
  *    각 강좌의 academy 값이 아래 id와 연결됩니다. (academy 없으면 'oreum'으로 간주) */
 window.ACADEMY_LIST = [
-  { id: 'oreum', name: '[오름] 국어학원', desc: '고3 정규반' },
+  { id: 'oreum', name: '[오름] 국어학원', desc: '고3 정규반과 겨울 강좌' },
   { id: 'hanti', name: 'MEXX 학원', desc: '종합반과 단과 강좌' }
 ];
 
@@ -142,6 +142,126 @@ window.COURSE_LIST = [
       { week: 14, file: 'data/hw-hanti-dan-h2-suneung-s4-1.json', label: '시즌4 1주차 · 교재+워크북 (평가원 기출 ①)', date: '12/6(일)', releaseDate: '2026-11-29', area: '수능 독서·문학', status: 'active' },
       { week: 15, file: 'data/hw-hanti-dan-h2-suneung-s4-2.json', label: '시즌4 2주차 · 교재+워크북 (평가원 기출 ②)', date: '12/13(일)', releaseDate: '2026-12-06', area: '수능 독서·문학', status: 'active' }
     ]
+  },
+
+  // ═══ 2027 겨울 (2026-12-14 원장님 확정, 강의계획서 기준. 주차 JSON이 생기면 status를 active로) ═══
+  {
+    id: 'y27-mexx-h2-suneung',
+    year: 2027,
+    academy: 'hanti',
+    name: 'MEXX 고2 수능반',
+    grade: '고2',
+    period: '2027 겨울 · 일 14:00',
+    desc: '우리들의 첫 수능 국어(문학, 독서) 1월 4회 + 2월 4회. 2/7 설 연휴 휴강.',
+    weeks: [
+      { week: 1, file: 'data/hw-y27-mexx-h2-suneung-w1.json', label: '1주차 · OT, 문학 출제 관점과 거시적으로 읽기', date: '1/10(일)', releaseDate: '2027-01-03', area: '수능 문학, 독서', status: 'tentative' },
+      { week: 2, file: 'data/hw-y27-mexx-h2-suneung-w2.json', label: '2주차 · 고전소설과 현대소설, 전개 방식과 정보 처리', date: '1/17(일)', releaseDate: '2027-01-10', area: '수능 문학, 독서', status: 'tentative' },
+      { week: 3, file: 'data/hw-y27-mexx-h2-suneung-w3.json', label: '3주차 · 문학의 〈보기〉, 메모와 도식화', date: '1/24(일)', releaseDate: '2027-01-17', area: '수능 문학, 독서', status: 'tentative' },
+      { week: 4, file: 'data/hw-y27-mexx-h2-suneung-w4.json', label: '4주차 · 고전시가와 현대시, 선지 유형 분석', date: '1/31(일)', releaseDate: '2027-01-24', area: '수능 문학, 독서', status: 'tentative' },
+      { week: 5, file: 'data/hw-y27-mexx-h2-suneung-w5.json', label: '5주차 · 현대시는 무엇부터 잡는가?', date: '2/14(일)', releaseDate: '2027-01-31', area: '수능 문학', status: 'tentative' },
+      { week: 6, file: 'data/hw-y27-mexx-h2-suneung-w6.json', label: '6주차 · 독해 심화 ① 전개 방식에 따른 글 읽기', date: '2/21(일)', releaseDate: '2027-02-14', area: '수능 독서', status: 'tentative' },
+      { week: 7, file: 'data/hw-y27-mexx-h2-suneung-w7.json', label: '7주차 · 고전시가는 무엇부터 잡는가?', date: '2/28(일)', releaseDate: '2027-02-21', area: '수능 문학', status: 'tentative' },
+      { week: 8, file: 'data/hw-y27-mexx-h2-suneung-w8.json', label: '8주차 · 독해 심화 ② 영역별 특성에 따른 글 읽기', date: '다음 과정 첫 수업', releaseDate: '2027-02-28', area: '수능 독서', status: 'tentative' }
+    ]
+  },
+  {
+    id: 'y27-mexx-hwaeon',
+    year: 2027,
+    academy: 'hanti',
+    name: 'MEXX 화법과 언어반',
+    grade: '예비 고2',
+    period: '2027 겨울 · 일 10:00',
+    desc: '현대문법 가뿐하게, 경쾌하게! 6회 과정. 2/7 설 연휴 휴강.',
+    weeks: [
+      { week: 1, file: 'data/hw-y27-mexx-hwaeon-w1.json', label: '1주차 · OT, 국어의 품사', date: '1/10(일)', releaseDate: '2027-01-03', area: '품사', status: 'tentative' },
+      { week: 2, file: 'data/hw-y27-mexx-hwaeon-w2.json', label: '2주차 · 문장 성분과 문장의 짜임새', date: '1/17(일)', releaseDate: '2027-01-10', area: '문장', status: 'tentative' },
+      { week: 3, file: 'data/hw-y27-mexx-hwaeon-w3.json', label: '3주차 · 형태소와 단어의 짜임새', date: '1/24(일)', releaseDate: '2027-01-17', area: '단어', status: 'tentative' },
+      { week: 4, file: 'data/hw-y27-mexx-hwaeon-w4.json', label: '4주차 · 문법 요소(높임, 시간, 피동, 사동, 부정, 인용)', date: '1/31(일)', releaseDate: '2027-01-24', area: '문법 요소', status: 'tentative' },
+      { week: 5, file: 'data/hw-y27-mexx-hwaeon-w5.json', label: '5주차 · 음운의 정의와 체계, 음운 변동 ①', date: '2/14(일)', releaseDate: '2027-01-31', area: '음운', status: 'tentative' },
+      { week: 6, file: 'data/hw-y27-mexx-hwaeon-w6.json', label: '6주차 · 음운 변동 ②', date: '다음 과정 첫 수업', releaseDate: '2027-02-14', area: '음운', status: 'tentative' }
+    ]
+  },
+  {
+    id: 'y27-mexx-winter-hwaeon',
+    year: 2027,
+    academy: 'hanti',
+    name: 'MEXX 종합 화법과 언어(윈터스쿨)',
+    grade: '예비 고2',
+    period: '2027 윈터스쿨 · 월',
+    desc: '윈터스쿨 화법과 언어 1월 과정 4주(1/4 개강).',
+    weeks: [
+      { week: 1, file: 'data/hw-y27-mexx-winter-hwaeon-w1.json', label: '1주차 · 현대문법 OT, 국어의 품사', date: '1/11(월)', releaseDate: '2027-01-04', area: '품사', status: 'tentative' },
+      { week: 2, file: 'data/hw-y27-mexx-winter-hwaeon-w2.json', label: '2주차 · 형태소와 단어, 단어의 짜임새', date: '1/18(월)', releaseDate: '2027-01-11', area: '단어', status: 'tentative' },
+      { week: 3, file: 'data/hw-y27-mexx-winter-hwaeon-w3.json', label: '3주차 · 음운의 정의와 체계, 음운 변동 ①', date: '1/25(월)', releaseDate: '2027-01-18', area: '음운', status: 'tentative' },
+      { week: 4, file: 'data/hw-y27-mexx-winter-hwaeon-w4.json', label: '4주차 · 음운 변동 ②', date: '다음 과정 첫 수업', releaseDate: '2027-01-25', area: '음운', status: 'tentative' }
+    ]
+  },
+  {
+    id: 'y27-oreum-h2-suneung',
+    year: 2027,
+    academy: 'oreum',
+    name: '예비 고2 수능반',
+    grade: '예비 고2',
+    period: '2027 겨울 · 목 14:00',
+    desc: '출제자의 시선으로, 감이 아닌 근거로. 8주 과정.',
+    weeks: [
+      { week: 1, file: 'data/hw-y27-oreum-h2-suneung-w1.json', label: '1주차 · OT, 문학 출제 관점과 거시적으로 읽기', date: '1/14(목)', releaseDate: '2027-01-07', area: '수능 문학, 독서', status: 'tentative' },
+      { week: 2, file: 'data/hw-y27-oreum-h2-suneung-w2.json', label: '2주차 · 고전소설과 현대소설, 전개 방식과 정보 처리', date: '1/21(목)', releaseDate: '2027-01-14', area: '수능 문학, 독서', status: 'tentative' },
+      { week: 3, file: 'data/hw-y27-oreum-h2-suneung-w3.json', label: '3주차 · 문학의 〈보기〉, 메모와 도식화', date: '1/28(목)', releaseDate: '2027-01-21', area: '수능 문학, 독서', status: 'tentative' },
+      { week: 4, file: 'data/hw-y27-oreum-h2-suneung-w4.json', label: '4주차 · 고전시가와 현대시, 선지 유형 분석', date: '2/4(목)', releaseDate: '2027-01-28', area: '수능 문학, 독서', status: 'tentative' },
+      { week: 5, file: 'data/hw-y27-oreum-h2-suneung-w5.json', label: '5주차 · 현대시는 무엇부터 잡는가?', date: '2/11(목)', releaseDate: '2027-02-04', area: '수능 문학', status: 'tentative' },
+      { week: 6, file: 'data/hw-y27-oreum-h2-suneung-w6.json', label: '6주차 · 독해 심화 ① 전개 방식에 따른 글 읽기', date: '2/18(목)', releaseDate: '2027-02-11', area: '수능 독서', status: 'tentative' },
+      { week: 7, file: 'data/hw-y27-oreum-h2-suneung-w7.json', label: '7주차 · 고전시가는 무엇부터 잡는가?', date: '2/25(목)', releaseDate: '2027-02-18', area: '수능 문학', status: 'tentative' },
+      { week: 8, file: 'data/hw-y27-oreum-h2-suneung-w8.json', label: '8주차 · 독해 심화 ② 영역별 특성에 따른 글 읽기', date: '다음 과정 첫 수업', releaseDate: '2027-02-25', area: '수능 독서', status: 'tentative' }
+    ]
+  },
+  {
+    id: 'y27-oreum-grammar',
+    year: 2027,
+    academy: 'oreum',
+    name: '현대문법 통합반',
+    grade: '예비 고1, 고2',
+    period: '2027 겨울 · 금 10:00',
+    desc: '문법 개념은 고1부터 고3까지 동일하다. 8주 완성 과정.',
+    weeks: [
+      { week: 1, file: 'data/hw-y27-oreum-grammar-w1.json', label: '1주차 · OT, 국어의 품사', date: '1/15(금)', releaseDate: '2027-01-08', area: '품사', status: 'tentative' },
+      { week: 2, file: 'data/hw-y27-oreum-grammar-w2.json', label: '2주차 · 문장 성분', date: '1/22(금)', releaseDate: '2027-01-15', area: '문장', status: 'tentative' },
+      { week: 3, file: 'data/hw-y27-oreum-grammar-w3.json', label: '3주차 · 형태소와 단어의 짜임새', date: '1/29(금)', releaseDate: '2027-01-22', area: '단어', status: 'tentative' },
+      { week: 4, file: 'data/hw-y27-oreum-grammar-w4.json', label: '4주차 · 문장의 짜임새', date: '2/5(금)', releaseDate: '2027-01-29', area: '문장', status: 'tentative' },
+      { week: 5, file: 'data/hw-y27-oreum-grammar-w5.json', label: '5주차 · 문법 요소 ①', date: '2/12(금)', releaseDate: '2027-02-05', area: '문법 요소', status: 'tentative' },
+      { week: 6, file: 'data/hw-y27-oreum-grammar-w6.json', label: '6주차 · 문법 요소 ②', date: '2/19(금)', releaseDate: '2027-02-12', area: '문법 요소', status: 'tentative' },
+      { week: 7, file: 'data/hw-y27-oreum-grammar-w7.json', label: '7주차 · 음운의 정의와 체계, 음운 변동 ①', date: '2/26(금)', releaseDate: '2027-02-19', area: '음운', status: 'tentative' },
+      { week: 8, file: 'data/hw-y27-oreum-grammar-w8.json', label: '8주차 · 음운 변동 ②', date: '다음 과정 첫 수업', releaseDate: '2027-02-26', area: '음운', status: 'tentative' }
+    ]
+  },
+  {
+    id: 'y27-oreum-litterm',
+    year: 2027,
+    academy: 'oreum',
+    name: '문학개념어 통합반',
+    grade: '예비 고1, 고2',
+    period: '2027 겨울 · 금 14:00',
+    desc: '문학에도 개념이 있다. 8주 완성 과정.',
+    weeks: [
+      { week: 1, file: 'data/hw-y27-oreum-litterm-w1.json', label: '1주차 · OT, 시 ① 처음 보는 시를 해석하는 방법', date: '1/15(금)', releaseDate: '2027-01-08', area: '시', status: 'tentative' },
+      { week: 2, file: 'data/hw-y27-oreum-litterm-w2.json', label: '2주차 · 시 ② 시상 전개 방식', date: '1/22(금)', releaseDate: '2027-01-15', area: '시', status: 'tentative' },
+      { week: 3, file: 'data/hw-y27-oreum-litterm-w3.json', label: '3주차 · 시 ③ 시의 표현 기법', date: '1/29(금)', releaseDate: '2027-01-22', area: '시', status: 'tentative' },
+      { week: 4, file: 'data/hw-y27-oreum-litterm-w4.json', label: '4주차 · 시 ④ 심상과 어조, 실전 해석', date: '2/5(금)', releaseDate: '2027-01-29', area: '시', status: 'tentative' },
+      { week: 5, file: 'data/hw-y27-oreum-litterm-w5.json', label: '5주차 · 소설 ① 소설의 3요소와 구성의 3요소', date: '2/12(금)', releaseDate: '2027-02-05', area: '소설', status: 'tentative' },
+      { week: 6, file: 'data/hw-y27-oreum-litterm-w6.json', label: '6주차 · 소설 ② 서술자와 시점', date: '2/19(금)', releaseDate: '2027-02-12', area: '소설', status: 'tentative' },
+      { week: 7, file: 'data/hw-y27-oreum-litterm-w7.json', label: '7주차 · 극, 수필의 특징', date: '2/26(금)', releaseDate: '2027-02-19', area: '극, 수필', status: 'tentative' },
+      { week: 8, file: 'data/hw-y27-oreum-litterm-w8.json', label: '8주차 · 문학의 실전 해석 방법', date: '다음 과정 첫 수업', releaseDate: '2027-02-26', area: '실전', status: 'tentative' }
+    ]
+  },
+  {
+    id: 'y27-oreum-go3',
+    year: 2027,
+    academy: 'oreum',
+    name: '고3 정규반',
+    grade: '고3',
+    period: '2027',
+    desc: '2027 고3 정규반. 진도가 정해지면 주차를 넣는다.',
+    weeks: []
   },
 
   // ┌─ 새 수업 추가 예시 (주석 해제해서 사용) ─────────────────────────
